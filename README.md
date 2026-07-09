@@ -53,7 +53,7 @@ MIT
 
 ## Author & Contact
 
-**MountainClimberJiwen** — 纪文
+**MountainClimberJiwen**
 
 - 📧 Email: ljwscu@gmail.com
 - 💬 WeChat: 扫码添加好友
