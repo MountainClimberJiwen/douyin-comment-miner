@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>设置 - 抖音评论需求挖掘</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #fff;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .logo {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #ff0050, #ff6b6b);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .title h1 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .title p {
+      font-size: 12px;
+      color: #a0a0a0;
+      margin-top: 2px;
+    }
+    .card {
+      background: rgba(15, 15, 35, 0.6);
+      border: 1px solid #2a2a4a;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #ff6b6b;
+    }
+    .input-group {
+      margin-bottom: 16px;
+    }
+    .input-group:last-child {
+      margin-bottom: 0;
+    }
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #b0b0b0;
+    }
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: #0f0f23;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: #ff0050;
+    }
+    .input-group .hint {
+      font-size: 11px;
+      color: #777;
+      margin-top: 5px;
+      line-height: 1.5;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ff0050, #ff6b6b);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+      margin-bottom: 10px;
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-secondary {
+      background: #333;
+    }
+    .status {
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-top: 12px;
+      display: none;
+      line-height: 1.5;
+      word-break: break-all;
+    }
+    .status.info {
+      background: rgba(0, 150, 255, 0.15);
+      border: 1px solid rgba(0, 150, 255, 0.3);
+      display: block;
+    }
+    .status.success {
+      background: rgba(0, 200, 100, 0.15);
+      border: 1px solid rgba(0, 200, 100, 0.3);
+      display: block;
+    }
+    .status.error {
+      background: rgba(255, 50, 50, 0.15);
+      border: 1px solid rgba(255, 50, 50, 0.3);
+      display: block;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">抖</div>
+      <div class="title">
+        <h1>LLM 设置</h1>
+        <p>配置用于评论分析的大模型厂商和接入信息</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>模型服务配置</h2>
+
+      <div class="input-group">
+        <label>厂商</label>
+        <select id="provider">
+          <option value="kimi-coding">Kimi For Coding</option>
+          <option value="kimi">Kimi（Moonshot AI 开放平台）</option>
+          <option value="openai">OpenAI</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="dashscope">通义千问（阿里云百炼）</option>
+          <option value="zhipu">智谱 GLM</option>
+          <option value="custom">自定义（OpenAI 兼容接口）</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label>API Key</label>
+        <input type="password" id="apiKey" placeholder="sk-...">
+      </div>
+
+      <div class="input-group">
+        <label>接入点（Base URL）</label>
+        <input type="text" id="baseUrl" placeholder="https://api.example.com">
+        <div class="hint">填到域名或版本路径即可，插件会自动拼接 <code>/v1/chat/completions</code>；如果直接填完整的 <code>.../chat/completions</code> 地址则原样使用。</div>
+      </div>
+
+      <div class="input-group">
+        <label>模型</label>
+        <input type="text" id="model" placeholder="模型名称，如 k2p6 / gpt-4o-mini / deepseek-chat">
+      </div>
+
+      <div class="input-group hidden" id="clawIdGroup">
+        <label>Claw ID（Kimi For Coding 专用）</label>
+        <input type="text" id="clawId" placeholder="可选，留空则不发送">
+      </div>
+    </div>
+
+    <button class="btn" id="saveBtn">保存设置</button>
+    <button class="btn btn-secondary" id="testBtn">测试连接</button>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

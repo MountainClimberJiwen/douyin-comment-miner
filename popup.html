@@ -24,6 +24,23 @@
       gap: 10px;
       margin-bottom: 20px;
     }
+    .header .title {
+      flex: 1;
+    }
+    .settings-btn {
+      background: none;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: #b0b0b0;
+      font-size: 12px;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .settings-btn:hover {
+      color: #fff;
+      border-color: #ff0050;
+    }
     .logo {
       width: 40px;
       height: 40px;
@@ -97,7 +114,6 @@
     }
     .btn-secondary {
       background: #333;
-      margin-bottom: 0;
     }
     .status {
       padding: 10px;
@@ -150,6 +166,50 @@
     .results li:last-child {
       border-bottom: none;
     }
+    .comments-panel {
+      margin-top: 12px;
+      background: #0f0f23;
+      border-radius: 8px;
+      display: none;
+      font-size: 12px;
+    }
+    .comments-panel.show {
+      display: block;
+    }
+    .comments-panel summary {
+      padding: 10px 12px;
+      cursor: pointer;
+      color: #b0b0b0;
+      user-select: none;
+      list-style: none;
+    }
+    .comments-panel summary::before {
+      content: '▸ ';
+    }
+    .comments-panel[open] summary::before {
+      content: '▾ ';
+    }
+    .comments-list {
+      max-height: 200px;
+      overflow-y: auto;
+      padding: 0 12px 10px;
+      list-style: none;
+    }
+    .comments-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid #222;
+      line-height: 1.5;
+      word-break: break-all;
+    }
+    .comments-list li:last-child {
+      border-bottom: none;
+    }
+    .comments-list .likes {
+      color: #ff6b6b;
+      font-size: 11px;
+      margin-left: 6px;
+      white-space: nowrap;
+    }
     .stats {
       display: flex;
       gap: 15px;
@@ -189,11 +249,7 @@
       <h1>抖音评论需求挖掘</h1>
       <p>提取评论 → AI 分析潜在需求</p>
     </div>
-  </div>
-
-  <div class="input-group">
-    <label>Kimi API Key</label>
-    <input type="password" id="apiKey" placeholder="sk-...">
+    <button class="settings-btn" id="settingsBtn">⚙ 设置</button>
   </div>
 
   <div class="input-group">
@@ -214,6 +270,12 @@
 
   <button class="btn" id="extractBtn">1. 提取当前视频评论</button>
   <button class="btn btn-secondary" id="analyzeBtn" disabled>2. AI 分析需求</button>
+  <button class="btn btn-secondary" id="exportBtn" disabled>导出评论 (TXT)</button>
+
+  <details class="comments-panel" id="commentsPanel">
+    <summary id="commentsSummary">查看评论</summary>
+    <ul class="comments-list" id="commentsList"></ul>
+  </details>
 
   <div class="results" id="results"></div>
 

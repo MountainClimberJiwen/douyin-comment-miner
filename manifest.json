@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Douyin Comment Miner",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "提取抖音视频评论，用大模型分析评论中的潜在需求",
   "permissions": [
     "activeTab",
@@ -9,9 +9,15 @@
     "scripting"
   ],
   "host_permissions": [
-    "https://www.douyin.com/*",
-    "https://api.moonshot.cn/*"
+    "https://www.douyin.com/*"
   ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
